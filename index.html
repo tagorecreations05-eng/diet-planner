@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DietPlanner - Personal Diet Plan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="nav">
+        <h2>🥗 DietPlanner</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#planner">Create Plan</a>
+            <a href="#saved">My Plans</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <h1>Eat Healthy, Live Healthy!</h1>
+        <p>Your personalized diet plan starts here.</p>
+        <a href="#planner" class="hero-btn">Create Your Diet Plan</a>
+    </section>
+
+    <section class="form-section" id="planner">
+        <h2>Create Your Diet Plan</h2>
+        <p class="subtitle">Enter your details below</p>
+
+        <form id="diet-form">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="18" max="100" placeholder="Enter age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other / Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" min="100" max="250" placeholder="Example: 170" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" min="30" max="300" step="0.1" placeholder="Example: 70" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity">Activity Level</label>
+                    <select id="activity" required>
+                        <option value="">Select Activity</option>
+                        <option value="sedentary">Sedentary</option>
+                        <option value="light">Light Exercise</option>
+                        <option value="moderate">Moderate Exercise</option>
+                        <option value="active">Very Active</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="goal">Fitness Goal</label>
+                    <select id="goal" required>
+                        <option value="">Select Goal</option>
+                        <option value="lose">Lose Weight</option>
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="gain">Gain Weight</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="diet">Diet Preference</label>
+                    <select id="diet" required>
+                        <option value="">Select Diet</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="nonveg">Non-Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="error-message" class="error"></p>
+
+            <button type="submit" id="generate-btn">
+                Generate Diet Plan
+            </button>
+        </form>
+    </section>
+
+    <section id="result" class="result-section hidden">
+        <h2>Your Personalized Diet Plan</h2>
+        <p id="welcome"></p>
+
+        <div id="summary" class="summary-grid"></div>
+
+        <h3 class="meal-heading">Your Daily Meal Schedule</h3>
+        <div id="meal-plan" class="meal-grid"></div>
+
+        <button type="button" id="save-btn" class="save-btn">
+            Save Diet Plan
+        </button>
+    </section>
+
+    <section id="saved" class="saved-section">
+        <h2>My Saved Plans</h2>
+        <div id="saved-plans">
+            <p class="empty">No saved plans yet.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 DietPlanner | Eat Healthy, Stay Healthy</p>
+    <p class="disclaimer">
+        Calorie estimates are approximate and are not medical advice.
+    </p>
+</footer>
+
+</body>
+</html>
